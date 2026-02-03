@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern POS System - Cashier</title>
+    <meta name="description" content="Modern and elegant Point of Sale system for efficient cashier operations">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="url(#logo-gradient)" />
+                    <path d="M16 8L22 12V20L16 24L10 20V12L16 8Z" fill="white" />
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#667eea" />
+                            <stop offset="100%" stop-color="#764ba2" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>POS System</h1>
+            </div>
+            <div class="header-info">
+                <div class="cashier-info">
+                    <span class="cashier-label">Cashier</span>
+                    <span class="cashier-name" id="cashierName">John Doe</span>
+                </div>
+                <div class="date-time">
+                    <span id="currentDate"></span>
+                    <span id="currentTime"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Products Section -->
+        <section class="products-section">
+            <div class="search-bar">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <input type="text" id="searchProduct" placeholder="Search products..." class="search-input">
+            </div>
+
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">All Products</button>
+                <button class="category-tab" data-category="food">Food</button>
+                <button class="category-tab" data-category="drinks">Drinks</button>
+                <button class="category-tab" data-category="snacks">Snacks</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <aside class="cart-section">
+            <div class="cart-header">
+                <h2>Current Order</h2>
+                <button class="clear-cart-btn" id="clearCartBtn">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path
+                            d="M2 4h14M6 4V2.5A1.5 1.5 0 0 1 7.5 1h3A1.5 1.5 0 0 1 12 2.5V4m2 0v11.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 4 15.5V4"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                    Clear
+                </button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="32" fill="#f3f4f6" />
+                        <path d="M24 28h16M24 36h12" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <p>No items in cart</p>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (10%)</span>
+                    <span id="tax">$0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="total">$0.00</span>
+                </div>
+
+                <div class="payment-methods">
+                    <button class="payment-btn" data-method="cash">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <rect x="2" y="6" width="16" height="10" rx="2" stroke="currentColor" stroke-width="1.5" />
+                            <path d="M6 10h8M10 8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                        Cash
+                    </button>
+                    <button class="payment-btn" data-method="card">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
+                            <path d="M2 8h16" stroke="currentColor" stroke-width="1.5" />
+                        </svg>
+                        Card
+                    </button>
+                    <button class="payment-btn" data-method="digital">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <rect x="4" y="4" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
+                            <path d="M8 8h4M8 12h4" stroke="currentColor" stroke-width="1.5" />
+                        </svg>
+                        Digital
+                    </button>
+                </div>
+
+                <button class="checkout-btn" id="checkoutBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 10l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    Complete Payment
+                </button>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Payment</h3>
+                <button class="modal-close" id="closeModal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-summary">
+                    <div class="payment-row">
+                        <span>Total Amount</span>
+                        <span class="amount" id="modalTotal">$0.00</span>
+                    </div>
+                    <div class="payment-method-selected">
+                        <span>Payment Method</span>
+                        <span id="selectedMethod">Cash</span>
+                    </div>
+                </div>
+                <div class="cash-input-section" id="cashInputSection">
+                    <label for="cashReceived">Cash Received</label>
+                    <input type="number" id="cashReceived" placeholder="0.00" step="0.01" min="0">
+                    <div class="change-display">
+                        <span>Change</span>
+                        <span id="changeAmount">$0.00</span>
+                    </div>
+                </div>
+                <button class="confirm-payment-btn" id="confirmPaymentBtn">Confirm Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success">
+            <div class="success-icon">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="32" fill="#10b981" opacity="0.1" />
+                    <path d="M20 32l8 8 16-16" stroke="#10b981" stroke-width="4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h3>Payment Successful!</h3>
+            <p>Transaction completed successfully</p>
+            <button class="success-btn" id="newTransactionBtn">New Transaction</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
